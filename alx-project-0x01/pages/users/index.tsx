@@ -1,10 +1,12 @@
 import UserCard from "@/components/common/UserCard";
 import Header from "@/components/layout/Header";
-import { UserProps } from "@/interfaces";
+import { UserData } from "@/interfaces";
 import { GetStaticProps } from "next";
+import UserModal from "@/components/common/UserModal"
+import { useState } from "react";
 
 interface UsersPageProps {
-  users: UserProps[];
+  users: UserData[];
 }
 
 export const getStaticProps: GetStaticProps<UsersPageProps> = async () => {
@@ -13,7 +15,7 @@ export const getStaticProps: GetStaticProps<UsersPageProps> = async () => {
     if (!response.ok) {
       throw new Error("Failed to fetch users");
     }
-    const users: UserProps[] = await response.json();
+    const users: UserData[] = await response.json();
 
     return {
       props: {
@@ -31,15 +33,26 @@ export const getStaticProps: GetStaticProps<UsersPageProps> = async () => {
 };
 
 const Users: React.FC<UsersPageProps> = ({ users }) => {
+  const [isModalOpen, setModalOpen] = useState(false)
+  const [user,setUser] = useState<UserData | null>(null)
+
+const handleAddUser = (newUser: UserData) => {
+  setUser({...newUser, id: users.length + 1})
+}
+
   return (
     <div className="flex flex-col h-screen">
       <Header />
       <main className="p-4">
         <div className="flex justify-between">
           <h1 className="text-2xl font-semibold">Users</h1>
+          <button 
+          onClick={()=> setModalOpen(true)}
+          className="bg-blue-700 px-4 py-2 rounded-full text-white"
+          >Add User</button>
           <div className="grid grid-cols-3 gap-2">
             {users && users.length > 0 ? (
-              users.map((user: UserProps) => (
+              users.map((user: UserData) => (
                 <UserCard key={user.id} user={user} />
               ))
             ) : (
@@ -48,6 +61,12 @@ const Users: React.FC<UsersPageProps> = ({ users }) => {
           </div>
         </div>
       </main>
+       {
+        isModalOpen && (
+          <UserModal onClose={()=> setModalOpen(false)} onSubmit={()=> setModalOpen(false)}/>
+        )
+       }
+
     </div>
   );
 };

@@ -1,46 +1,59 @@
-export interface PostProps{
-    userId: number;
-  id: number;
-  title: string;
-  body: string;
+export interface PostProps {
+userId: number;
+id: number;
+title: string;
+body: string;
 }
 
-interface Address {
-street : string;
-        suite: string;
-        city: string;
-        zipcode: string;
-        geo : {
-            lat : string;
-            lng: string
-        }
+
+export interface Geo {
+lat: string;
+lng: string;
 }
 
-interface Company{
-    name : string;
-    catchPhrase : string;
-    bs : string
+
+export interface Address {
+street: string;
+suite: string;
+city: string;
+zipcode: string;
+geo: Geo;
 }
-export interface UserProps{
-    map(arg0: ({ name, email, address, id }: UserProps) => void): import("react").ReactNode;
-    id: number;
-    name: string;
-    username:string;
-    email : string;
-    address : Address;
-    phone : string;
-    website: string;
-    company : Company
+
+export interface Company {
+name: string;
+catchPhrase: string;
+bs: string;
+}
+
+
+export interface UserData {
+id?: number;
+name: string;
+username: string;
+email: string;
+address: Address;
+phone: string;
+website: string;
+company: Company;
 }
 
 export interface PostData {
-  userId: number;
-  id: number;
-  title: string;
-  body: string;
+userId: number;
+id: number;
+title: string;
+body: string;
 }
 
+
 export interface PostModalProps {
-  onClose: () => void;
-  onSubmit: (post: PostData) => void;
+onClose: () => void;
+onSubmit: (post: PostData) => void;
 }
+
+
+export interface UserModalProps {
+onClose: () => void;
+onSubmit: (user: UserData) => void;
+}
+
